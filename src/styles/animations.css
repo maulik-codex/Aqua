@@ -1,0 +1,265 @@
+/*
+ * Fish swim: SVG art faces LEFT (head left, tail right).
+ * LTR = moves across screen to the right → flip graphic with scaleX(-1) on inner wrapper (see AnimatedFish.jsx).
+ * RTL = moves left → keep default orientation.
+ * Multi-stop path + gentle yaw (rotateZ) reads more natural than a single midpoint.
+ */
+@keyframes fish-swim-ltr {
+  0% {
+    transform: translate3d(-28vw, var(--fish-y, 0), 0) rotateZ(0deg);
+  }
+  18% {
+    transform: translate3d(8vw, calc(var(--fish-y, 0px) + (var(--fish-bob, 18px) * 0.35)), 0)
+      rotateZ(1.8deg);
+  }
+  40% {
+    transform: translate3d(38vw, calc(var(--fish-y, 0px) + var(--fish-bob, 18px)), 0) rotateZ(0.5deg);
+  }
+  62% {
+    transform: translate3d(68vw, calc(var(--fish-y, 0px) + (var(--fish-bob, 18px) * 0.45)), 0)
+      rotateZ(-1.2deg);
+  }
+  82% {
+    transform: translate3d(98vw, calc(var(--fish-y, 0px) + (var(--fish-bob, 18px) * 0.15)), 0)
+      rotateZ(-0.4deg);
+  }
+  100% {
+    transform: translate3d(128vw, var(--fish-y, 0), 0) rotateZ(0deg);
+  }
+}
+
+@keyframes fish-swim-rtl {
+  0% {
+    transform: translate3d(128vw, var(--fish-y, 0), 0) rotateZ(0deg);
+  }
+  18% {
+    transform: translate3d(92vw, calc(var(--fish-y, 0px) - (var(--fish-bob, 18px) * 0.35)), 0)
+      rotateZ(-1.6deg);
+  }
+  40% {
+    transform: translate3d(58vw, calc(var(--fish-y, 0px) - var(--fish-bob, 18px)), 0) rotateZ(-0.4deg);
+  }
+  62% {
+    transform: translate3d(28vw, calc(var(--fish-y, 0px) - (var(--fish-bob, 18px) * 0.5)), 0)
+      rotateZ(1.1deg);
+  }
+  82% {
+    transform: translate3d(-2vw, calc(var(--fish-y, 0px) - (var(--fish-bob, 18px) * 0.12)), 0)
+      rotateZ(0.5deg);
+  }
+  100% {
+    transform: translate3d(-28vw, var(--fish-y, 0), 0) rotateZ(0deg);
+  }
+}
+
+/* Subtle “alive” read: light + shadow pulse (does not fight swim transform) */
+@keyframes fish-depth-pulse {
+  0%,
+  100% {
+    opacity: 0.94;
+    filter: brightness(1) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.22));
+  }
+  45% {
+    opacity: 1;
+    filter: brightness(1.1) drop-shadow(0 5px 16px rgba(10, 60, 99, 0.38));
+  }
+  70% {
+    opacity: 0.98;
+    filter: brightness(1.04) drop-shadow(0 4px 12px rgba(26, 147, 111, 0.25));
+  }
+}
+
+/* Gentle tail-side sway on the whole graphic (stacked with scaleX flip in component) */
+@keyframes fish-body-roll {
+  0%,
+  100% {
+    transform: scaleX(var(--fish-sx, 1)) scale(var(--fish-sc, 1)) rotate(0deg);
+  }
+  25% {
+    transform: scaleX(var(--fish-sx, 1)) scale(var(--fish-sc, 1)) rotate(-2.5deg);
+  }
+  75% {
+    transform: scaleX(var(--fish-sx, 1)) scale(var(--fish-sc, 1)) rotate(2.5deg);
+  }
+}
+
+@keyframes jelly-float-up {
+  0% {
+    transform: translate3d(var(--jf-drift, 0px), 110vh, 0) scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(calc(var(--jf-drift, 0px) * -1), -30vh, 0) scale(1.05);
+    opacity: 0.85;
+  }
+}
+
+@keyframes jelly-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes tentacle-wave {
+  0%,
+  100% {
+    transform: translateX(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(4px) rotate(3deg);
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(var(--bx, 12px), -110vh, 0) scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes caustic-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(-8%, 4%, 0) rotate(2deg);
+  }
+}
+
+@keyframes caustic-wave {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.03) translateY(-6px);
+  }
+}
+
+@keyframes water-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes scroll-chevron {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes tank-wave {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-12px);
+  }
+}
+
+@keyframes fin-sway {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes plant-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes loading-fill {
+  0% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+@keyframes ripple-expand {
+  0% {
+    transform: scale(0);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.animate-fish-ltr {
+  animation: fish-swim-ltr var(--fish-dur, 22s) cubic-bezier(0.42, 0.02, 0.58, 0.98) infinite;
+  will-change: transform;
+}
+
+.animate-fish-rtl {
+  animation: fish-swim-rtl var(--fish-dur, 22s) cubic-bezier(0.42, 0.02, 0.58, 0.98) infinite;
+  will-change: transform;
+}
+
+.animate-fish-depth-pulse {
+  animation: fish-depth-pulse var(--fish-pulse-dur, 4.2s) ease-in-out infinite;
+  will-change: filter, opacity;
+}
+
+.animate-fish-body-roll {
+  animation: fish-body-roll var(--fish-roll-dur, 5.5s) ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.animate-jelly-float {
+  animation: jelly-float-up var(--jf-dur, 50s) linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-jelly-pulse {
+  animation: jelly-pulse 3.2s ease-in-out infinite;
+  transform-origin: center top;
+}
+
+.animate-caustic-layer {
+  animation: caustic-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-caustic-wave {
+  animation: caustic-wave 14s ease-in-out infinite;
+}
+
+.animate-scroll-hint {
+  animation: scroll-chevron 2s ease-in-out infinite;
+}
